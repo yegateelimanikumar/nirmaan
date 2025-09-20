@@ -15,19 +15,38 @@ export function GitHubStars({ repo }: GitHubStarsProps) {
   useEffect(() => {
     async function fetchStars() {
       try {
-        const response = await fetch(`https://api.github.com/repos/${repo}`);
+        const response = await fetch(`https://api.github.com/repos/${repo}`, {
+          headers: {
+            'Accept': 'application/vnd.github.v3+json',
+          },
+          // Add timeout to prevent hanging
+          signal: AbortSignal.timeout(5000),
+        });
+
         if (response.ok) {
           const data = await response.json();
           setStars(data.stargazers_count);
+        } else {
+          // Handle API errors gracefully (rate limiting, etc.)
+          console.warn(`GitHub API responded with status ${response.status} for repo ${repo}`);
         }
       } catch (error) {
-        console.error("Failed to fetch GitHub stars:", error);
+        // Silently handle errors to avoid console spam
+        if (error instanceof Error && error.name !== 'AbortError') {
+          console.warn("GitHub stars fetch failed:", error.message);
+        }
+        // Set to null to show fallback
+        setStars(null);
       } finally {
         setLoading(false);
       }
     }
 
-    fetchStars();
+    if (repo) {
+      fetchStars();
+    } else {
+      setLoading(false);
+    }
   }, [repo]);
 
   const formatStars = (count: number) => {
@@ -46,7 +65,7 @@ export function GitHubStars({ repo }: GitHubStarsProps) {
         className="flex items-center gap-2"
       >
         <Github className="h-4 w-4" />
-        {loading ? "..." : stars !== null ? formatStars(stars) : "0"}
+        {loading ? "..." : stars !== null ? formatStars(stars) : "★"}
       </a>
     </Button>
   );

@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Agentic Coding Boilerplate",
+  title: "Nirmaan - Royal AI Design Studio",
   description:
-    "Complete agentic coding boilerplate with authentication, database, AI integration, and modern tooling - perfect for building AI-powered applications and autonomous agents by Leon van Zyl",
+    "Transform your living spaces with the elegance of AI. Upload room photos and let our sophisticated design assistant reimagine them with royal themes and luxurious styles. Experience the magic of fal.ai nano-banana technology.",
 };
 
 export default function RootLayout({

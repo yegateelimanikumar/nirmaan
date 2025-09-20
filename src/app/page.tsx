@@ -2,173 +2,165 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { SetupChecklist } from "@/components/setup-checklist";
-import { useDiagnostics } from "@/hooks/use-diagnostics";
-import { StarterPromptModal } from "@/components/starter-prompt-modal";
-import { Video, Shield, Database, Palette, Bot } from "lucide-react";
+import { SignInButton } from "@/components/auth/sign-in-button";
+import { Wand2, Upload, Download, Sparkles, Crown, Gem } from "lucide-react";
 
 export default function Home() {
-  const { isAuthReady, isAiReady, loading } = useDiagnostics();
   return (
-    <main className="flex-1 container mx-auto px-4 py-12">
-      <div className="max-w-4xl mx-auto text-center space-y-8">
-        <div className="space-y-4">
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10">
-              <Bot className="h-7 w-7 text-primary" />
-            </div>
-            <h1 className="text-5xl font-bold tracking-tight bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
-              Starter Kit
-            </h1>
-          </div>
-          <h2 className="text-2xl font-semibold text-muted-foreground">
-            Complete Boilerplate for AI Applications
-          </h2>
-          <p className="text-xl text-muted-foreground">
-            A complete agentic coding boilerplate with authentication, database, AI
-            integration, and modern tooling for building AI-powered applications
-          </p>
-        </div>
-
-        {/* YouTube Tutorial Video */}
-        <div className="space-y-4">
-          <h3 className="text-2xl font-semibold flex items-center justify-center gap-2">
-            <Video className="h-6 w-6" />
-            Video Tutorial
-          </h3>
-          <p className="text-muted-foreground">
-            Watch the complete walkthrough of this agentic coding boilerplate:
-          </p>
-          <div className="relative w-full max-w-3xl mx-auto">
-            <div className="relative pb-[56.25%] h-0 overflow-hidden rounded-lg border">
-              <iframe
-                className="absolute top-0 left-0 w-full h-full"
-                src="https://www.youtube.com/embed/T0zFZsr_d0Q"
-                title="Agentic Coding Boilerplate Tutorial"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-          <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2 flex items-center gap-2">
-              <Shield className="h-4 w-4" />
-              Authentication
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              Better Auth with Google OAuth integration
-            </p>
-          </div>
-          <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2 flex items-center gap-2">
-              <Database className="h-4 w-4" />
-              Database
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              Drizzle ORM with PostgreSQL setup
-            </p>
-          </div>
-          <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2 flex items-center gap-2">
-              <Bot className="h-4 w-4" />
-              AI Ready
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              Vercel AI SDK with OpenAI integration
-            </p>
-          </div>
-          <div className="p-6 border rounded-lg">
-            <h3 className="font-semibold mb-2 flex items-center gap-2">
-              <Palette className="h-4 w-4" />
-              UI Components
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              shadcn/ui with Tailwind CSS
-            </p>
-          </div>
-        </div>
-
-        <div className="space-y-6 mt-12">
-          <SetupChecklist />
-
-          <h3 className="text-2xl font-semibold">Next Steps</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-2">
-                1. Set up environment variables
-              </h4>
-              <p className="text-sm text-muted-foreground mb-2">
-                Copy <code>.env.example</code> to <code>.env.local</code> and
-                configure:
-              </p>
-              <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-                <li>POSTGRES_URL (PostgreSQL connection string)</li>
-                <li>GOOGLE_CLIENT_ID (OAuth credentials)</li>
-                <li>GOOGLE_CLIENT_SECRET (OAuth credentials)</li>
-                <li>OPENAI_API_KEY (for AI functionality)</li>
-              </ul>
-            </div>
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-2">2. Set up your database</h4>
-              <p className="text-sm text-muted-foreground mb-2">
-                Run database migrations:
-              </p>
-              <div className="space-y-2">
-                <code className="text-sm bg-muted p-2 rounded block">
-                  npm run db:generate
-                </code>
-                <code className="text-sm bg-muted p-2 rounded block">
-                  npm run db:migrate
-                </code>
+    <main className="flex-1">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 royal-gradient-light opacity-50"></div>
+        <div className="container mx-auto px-4 py-12 md:py-24 text-center relative">
+          <div className="max-w-5xl mx-auto space-y-8 md:space-y-12">
+            <div className="space-y-6 md:space-y-8">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 mb-6 md:mb-8">
+                <div className="relative">
+                  <div className="flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-3xl royal-gradient royal-shadow-lg">
+                    <Crown className="h-8 w-8 md:h-10 md:w-10 text-white" />
+                  </div>
+                  <div className="absolute -top-1 -right-1 md:-top-2 md:-right-2 w-5 h-5 md:w-6 md:h-6 royal-gradient rounded-full flex items-center justify-center">
+                    <Gem className="h-2 w-2 md:h-3 md:w-3 text-white" />
+                  </div>
+                </div>
+                <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight royal-text-gradient">
+                  Nirmaan
+                </h1>
+              </div>
+              <div className="glass-effect rounded-2xl md:rounded-3xl p-6 md:p-8 mx-auto max-w-3xl royal-shadow">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                  Royal AI Design Studio
+                </h2>
+                <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground leading-relaxed">
+                  Transform your living spaces with the sophistication of AI. Upload a photo of your room and let our intelligent design assistant reimagine it with <span className="font-semibold text-primary">stunning royal themes</span> and elegant styles.
+                </p>
               </div>
             </div>
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-2">3. Try the features</h4>
-              <div className="space-y-2">
-                {loading || !isAuthReady ? (
-                  <Button size="sm" className="w-full" disabled={true}>
-                    View Dashboard
-                  </Button>
-                ) : (
-                  <Button asChild size="sm" className="w-full">
-                    <Link href="/dashboard">View Dashboard</Link>
-                  </Button>
-                )}
-                {loading || !isAiReady ? (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="w-full"
-                    disabled={true}
-                  >
-                    Try AI Chat
-                  </Button>
-                ) : (
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="sm"
-                    className="w-full"
-                  >
-                    <Link href="/chat">Try AI Chat</Link>
-                  </Button>
-                )}
+
+            <div className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center items-center w-full max-w-md sm:max-w-none mx-auto">
+              <SignInButton size="lg" className="w-full sm:w-auto royal-shadow hover:royal-shadow-lg transition-all duration-300 mobile-touch-target" />
+              <Button variant="outline" size="lg" asChild className="w-full sm:w-auto glass-effect hover:bg-primary/5 transition-all duration-300 mobile-touch-target">
+                <Link href="#features" className="flex items-center justify-center gap-2">
+                  <Sparkles className="h-4 w-4" />
+                  Discover Magic
+                </Link>
+              </Button>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-24 bg-gradient-to-b from-background to-muted/20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-medium mb-6">
+              <Crown className="h-4 w-4" />
+              Royal Process
+            </div>
+            <h3 className="text-4xl md:text-5xl font-bold mb-6 royal-text-gradient">
+              How Nirmaan Works
+            </h3>
+            <p className="text-xl text-muted-foreground leading-relaxed">
+              Transform your room with our <span className="font-semibold text-primary">three-step royal process</span>
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div className="relative group">
+              <div className="glass-effect rounded-3xl p-8 text-center space-y-6 royal-shadow hover:royal-shadow-lg transition-all duration-500 group-hover:scale-105">
+                <div className="relative">
+                  <div className="flex items-center justify-center w-20 h-20 rounded-3xl royal-gradient mx-auto royal-shadow">
+                    <Upload className="h-10 w-10 text-white" />
+                  </div>
+                  <div className="absolute -top-2 -right-6 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">
+                    1
+                  </div>
+                </div>
+                <h4 className="text-2xl font-bold text-foreground">Upload Your Sanctuary</h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  Elegantly drag and drop or upload a photo of your room. Our sophisticated AI works with any room type - from grand living rooms to intimate bedrooms.
+                </p>
               </div>
             </div>
-            <div className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-2">4. Start building</h4>
-              <p className="text-sm text-muted-foreground mb-3">
-                Customize the components, add your own pages, and build your
-                application on top of this solid foundation.
-              </p>
-              <StarterPromptModal />
+
+            <div className="relative group">
+              <div className="glass-effect rounded-3xl p-8 text-center space-y-6 royal-shadow hover:royal-shadow-lg transition-all duration-500 group-hover:scale-105">
+                <div className="relative">
+                  <div className="flex items-center justify-center w-20 h-20 rounded-3xl royal-gradient mx-auto royal-shadow">
+                    <Wand2 className="h-10 w-10 text-white" />
+                  </div>
+                  <div className="absolute -top-2 -right-6 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">
+                    2
+                  </div>
+                </div>
+                <h4 className="text-2xl font-bold text-foreground">Choose Your Royal Style</h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  Select from our curated collection of design themes - from modern elegance to vintage royalty, each crafted to match your refined vision.
+                </p>
+              </div>
+            </div>
+
+            <div className="relative group">
+              <div className="glass-effect rounded-3xl p-8 text-center space-y-6 royal-shadow hover:royal-shadow-lg transition-all duration-500 group-hover:scale-105">
+                <div className="relative">
+                  <div className="flex items-center justify-center w-20 h-20 rounded-3xl royal-gradient mx-auto royal-shadow">
+                    <Download className="h-10 w-10 text-white" />
+                  </div>
+                  <div className="absolute -top-2 -right-6 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">
+                    3
+                  </div>
+                </div>
+                <h4 className="text-2xl font-bold text-foreground">Download & Admire</h4>
+                <p className="text-muted-foreground leading-relaxed">
+                  Receive your AI-transformed masterpiece instantly. Download high-quality images to share your elegant transformation or use as refined inspiration.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* Styles Showcase */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center mb-12">
+            <h3 className="text-3xl font-bold mb-4">Design Themes</h3>
+            <p className="text-muted-foreground text-lg">
+              Choose from our carefully curated collection of interior design themes
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            {[
+              "Modern", "Tropical", "Vintage", "Industrial",
+              "Coastal", "Professional", "Neoclassic", "Tribal"
+            ].map((theme) => (
+              <div key={theme} className="p-4 border rounded-lg text-center hover:border-primary/50 transition-colors">
+                <Sparkles className="h-6 w-6 mx-auto mb-2 text-primary" />
+                <span className="font-medium">{theme}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="bg-primary/5 py-16">
+        <div className="container mx-auto px-4 text-center">
+          <div className="max-w-2xl mx-auto space-y-6">
+            <h3 className="text-3xl font-bold">Ready to Transform Your Space?</h3>
+            <p className="text-muted-foreground text-lg">
+              
+            </p>
+            <SignInButton size="lg" />
+            <p className="text-sm text-muted-foreground">
+              Sign in with Google to start designing
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
